@@ -27,7 +27,7 @@ print(housing.describe())
 housing["ocean_proximity"].value_counts()
 
 total_nan = np.isnan(housing["total_bedrooms"])
-total_nan.value_counts()
+total_nan.value_counts(normalize = True)
 
 housing.hist(bins = 50,figsize=(12,8))
 plt.show()
@@ -86,6 +86,8 @@ housing["income_cat"].value_counts().sort_index().plot.bar(rot=0, grid=True)
 plt.xlabel("Income category")
 plt.ylabel("Number of districts")
 plt.show()
+
+housing["income_cat"].value_counts().sort_index().plot.bar(rot = 0, grid = True )
 
 #since no use we drop the column
 # for _ in (train_set, test_set):
